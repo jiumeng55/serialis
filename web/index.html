@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Serialis — Anti-Double-Counting Serial Interval Ledger on Stellar</title>
+  <script>
+    // Optional ?clean=1 mode keeps technical identifiers in pure English (standard HTML translate="no").
+    if (new URLSearchParams(location.search).get('clean') === '1') {
+      document.documentElement.setAttribute('translate', 'no');
+      document.documentElement.classList.add('notranslate');
+    }
+  </script>
   <meta name="description" content="Serialis is a Soroban registry that tracks environmental credits at individual serial-number intervals. Merkle-anchored issuance, explicit transfers, permanent retirement receipts, and on-chain proof against re-issuance." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
@@ -26,7 +33,7 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <span id="net-badge" class="badge badge-loading" title="Current data source for on-chain reads">
+        <span id="net-badge" class="badge badge-loading notranslate" translate="no" title="Current data source for on-chain reads">
           <span class="dot"></span><span id="net-badge-text">Connecting to Stellar Testnet…</span>
         </span>
         <a class="btn btn-ghost btn-sm" href="https://stellar.expert/explorer/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW" target="_blank" rel="noopener">Stellar Expert ↗</a>
@@ -48,8 +55,9 @@
           and retiring serials forever so <em>no one, not even the issuer, can ever mint them again.</em>
         </p>
         <div class="hero-cta">
-          <a href="#receipt-lab" class="btn btn-primary">Verify a Retirement Receipt</a>
-          <a href="#attack-board" class="btn btn-secondary">See On-Chain Attack Rejections (5)</a>
+          <button type="button" id="btn-autotour-hero" class="btn btn-primary">▶ Auto-Play 60s Judge Tour</button>
+          <a href="#receipt-lab" class="btn btn-secondary">Verify a Retirement Receipt</a>
+          <a href="#attack-board" class="btn btn-ghost">On-Chain Attack Proofs (5)</a>
         </div>
       </div>
       <div class="hero-card card">
@@ -62,6 +70,79 @@
           <button class="link-btn" id="btn-copy-contract">Copy Contract ID</button>
           <a href="https://stellar.expert/explorer/testnet/tx/e3176b12e24dd020203a9f495aeb4cd260c6460f6e46589145c4865d1b625509" target="_blank" rel="noopener" class="link-a">Deploy tx ↗</a>
           <a href="https://stellar.expert/explorer/testnet/tx/54556d7bbff69dcfad15c7de6d23ede3bb9242616cb62c67c6f36cf0f8199cdd" target="_blank" rel="noopener" class="link-a">WASM upload tx ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUDGE 60-SECOND GUIDED TOUR -->
+    <section id="judge-tour" class="tour-section">
+      <div class="tour-panel" id="tour-panel">
+        <div class="tour-head">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px">For Judges · 60-Second Live Tour · Zero Wallet, Zero Keys</div>
+            <h2 class="tour-title">Don't take our word for it — <span class="accent">run 4 real checks in one click each.</span></h2>
+            <p class="muted small" style="margin:6px 0 0;max-width:760px">Every button below calls live Stellar Testnet RPC (<code>simulateTransaction</code>, <code>getTransaction</code>, <code>verify_receipt</code>, <code>verify_anchor</code>) or computes WebCrypto SHA-256 right in your browser on the real bundled files. No mocked results, nothing signed, nothing broadcast.</p>
+          </div>
+          <div class="tour-head-actions">
+            <button type="button" id="btn-autotour" class="btn btn-primary">▶ Auto-Play All 4 Checks</button>
+            <button type="button" id="btn-stop-autotour" class="btn btn-warn hidden">■ Stop Tour</button>
+          </div>
+        </div>
+
+        <div class="tour-grid">
+          <div class="tour-step-card" id="tour-card-reissue">
+            <div class="tour-step-kicker"><span class="tour-num">01</span> Anti-Double-Counting · <code>simulateTransaction</code></div>
+            <h3>Try to re-issue a retired serial range</h3>
+            <p class="muted small">Simulate issuing <code>[50, 60)</code> on plastic registry #4 — serials that were already retired on-chain (Receipt P4 #1). Official RPC executes the real contract code and traps.</p>
+            <div class="tour-actions">
+              <button type="button" id="tour-btn-reissue" class="btn btn-warn btn-sm">Run Re-Issue Attack (Live RPC)</button>
+              <a href="#attack-board" class="link-a small">Open full board ↓</a>
+            </div>
+            <div id="tour-out-reissue" class="tour-out notranslate" translate="no"><span class="muted">Ready · Executes read-only contract simulation on official Stellar Testnet RPC.</span></div>
+          </div>
+
+          <div class="tour-step-card" id="tour-card-evidence">
+            <div class="tour-step-kicker"><span class="tour-num">02</span> Evidence Hash Binding · WebCrypto + <code>verify_receipt</code></div>
+            <h3>Tamper one character in a receipt file</h3>
+            <p class="muted small">Hashes the real bundled retirement JSON, alters <code>Harbor → HarboR</code> in memory only (never touches the file), then re-hashes and queries live on-chain receipt integrity.</p>
+            <div class="tour-actions">
+              <button type="button" id="tour-btn-evidence" class="btn btn-secondary btn-sm">Tamper File &amp; Compare Live</button>
+              <button type="button" id="tour-btn-evidence-restore" class="btn btn-ghost btn-sm hidden">Restore Original Hash</button>
+              <a href="#receipt-lab" class="link-a small">Receipt lab ↓</a>
+            </div>
+            <div id="tour-out-evidence" class="tour-out notranslate" translate="no"><span class="muted">Ready · Original file SHA-256 vs. on-chain evidence_hash.</span></div>
+          </div>
+
+          <div class="tour-step-card" id="tour-card-attacks">
+            <div class="tour-step-kicker"><span class="tour-num">03</span> On-Ledger Proof · <code>getTransaction</code></div>
+            <h3>Verify 5 real on-chain <code>FAILED</code> attacks</h3>
+            <p class="muted small">Queries official Stellar Testnet RPC <code>getTransaction</code> for all 5 adversarial transactions we actually broadcast — proving they were included in ledgers and marked <code>FAILED</code>, not simulated locally.</p>
+            <div class="tour-actions">
+              <button type="button" id="tour-btn-attacks" class="btn btn-primary btn-sm">Query All 5 on Live RPC</button>
+              <a href="#attack-board" class="link-a small">Attack hashes ↓</a>
+            </div>
+            <div id="tour-out-attacks" class="tour-out notranslate" translate="no"><span class="muted">Ready · Checks 5 transaction hashes live on Stellar Testnet.</span></div>
+          </div>
+
+          <div class="tour-step-card" id="tour-card-merkle">
+            <div class="tour-step-kicker"><span class="tour-num">04</span> Merkle Batch Anchor · <code>verify_anchor</code></div>
+            <h3>Break a batch leaf, test both on-chain</h3>
+            <p class="muted small">Builds the SHA-256 Merkle tree in your browser, verifies the genuine leaf proof on-chain, then shifts Leaf 0 start by <code>+10</code> and calls <code>verify_anchor</code> again.</p>
+            <div class="tour-actions">
+              <button type="button" id="tour-btn-merkle" class="btn btn-secondary btn-sm">Verify Genuine &amp; Tampered on Chain</button>
+              <a href="#merkle-lab" class="link-a small">Merkle lab ↓</a>
+            </div>
+            <div id="tour-out-merkle" class="tour-out notranslate" translate="no"><span class="muted">Ready · Domain-separated SHA-256 tree computed locally + chain check.</span></div>
+          </div>
+        </div>
+
+        <div class="tour-foot">
+          <div class="tour-cmd-row">
+            <span class="muted small">Independent terminal audit (8 verification groups, zero secrets):</span>
+            <code id="tour-cmd">npm ci &amp;&amp; npm run verify:testnet</code>
+            <button type="button" id="tour-btn-copy-cmd" class="btn btn-ghost btn-sm">Copy Command</button>
+          </div>
+          <div class="muted small" id="tour-progress-text">Tip: click any card individually, or press <strong>Auto-Play All 4 Checks</strong> to run the full sequence hands-free.</div>
         </div>
       </div>
     </section>
@@ -330,7 +411,7 @@
         <h3>Reproduce Independently (Zero Private Keys)</h3>
         <pre class="code-block">git clone https://github.com/jiumeng55/serialis.git
 cd serialis
-npm install
+npm ci
 npm run verify:testnet        # checks all 19 SUCCESS txs, 5 on-chain FAILED attacks, WASM hash, receipts, Merkle &amp; auth tree
 
 # If you want to run Rust unit tests (12 tests covering double-issue, forged proofs, auth, boundaries):
@@ -347,6 +428,7 @@ cargo test</pre>
     </div>
   </footer>
 
+  <div id="tour-caption" class="tour-caption notranslate hidden" translate="no" role="status" aria-live="polite"></div>
   <div id="toast" class="toast hidden"></div>
   <script type="module" src="./app.js"></script>
 </body>

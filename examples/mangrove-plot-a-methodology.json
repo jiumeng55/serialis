@@ -1,0 +1,10 @@
+{
+  "project_code": "MANGR-SW-2026",
+  "title": "Coastal Mangrove Restoration Plot A - Serial Methodology Summary",
+  "vintage": 2026,
+  "methodology_reference": "Example VM-style coastal wetland restoration methodology (hackathon testnet demonstration dataset, not a verified Verra issuance)",
+  "geography": "Coastal estuary demonstration zone (synthetic testnet coordinates)",
+  "serial_units": "1 serial = 1 tonne CO2e-equivalent removal certificate unit within the project serial_cap",
+  "serial_range_convention": "Half-open intervals [start, end); serial_cap exclusive upper bound",
+  "disclaimer": "Demonstration dataset created for the Stellar Hacks: Full Orbit hackathon on Stellar Testnet. Not a real carbon offset issuance."
+}

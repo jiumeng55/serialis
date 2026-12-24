@@ -1,0 +1,9 @@
+# Enforce LF line endings on checkout across all platforms (Windows core.autocrlf must not alter evidence hashes)
+* text=auto eol=lf
+
+# Binary files must never be line-ending normalized
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wasm binary
+*.zip binary

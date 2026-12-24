@@ -1,0 +1,10 @@
+{
+  "evidence_title": "Retirement Dossier - Blue Harbor Municipal Transit Fleet Pilot",
+  "beneficiary": "Blue Harbor Transit Authority",
+  "purpose": "Fleet fuel carbon offset pilot 2026 (retired by holder wallet BBB... separately)",
+  "project_code": "MANGR-SW-2026",
+  "serial_block_target": "[1200, 1350)",
+  "quantity": 150,
+  "evidence_date_utc": "2026-12-24",
+  "attestation": "Synthetic demonstration attestation. SHA-256 of these exact UTF-8 bytes is committed in RetirementReceipt.evidence_hash on Stellar Testnet."
+}

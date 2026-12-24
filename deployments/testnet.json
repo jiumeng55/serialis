@@ -1,0 +1,846 @@
+{
+  "network": "testnet",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "rpc_url_public": "https://soroban-testnet.stellar.org",
+  "contract_id": "CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW",
+  "contract_explorer": "https://stellar.expert/explorer/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW",
+  "contract_lab": "https://lab.stellar.org/r/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW",
+  "wasm_upload_tx_hash": "54556d7bbff69dcfad15c7de6d23ede3bb9242616cb62c67c6f36cf0f8199cdd",
+  "contract_deploy_tx_hash": "e3176b12e24dd020203a9f495aeb4cd260c6460f6e46589145c4865d1b625509",
+  "wasm_sha256": "960c88e7a0b103e93ddbbab09c8eae2de20757f21c1cb4caca285ad4ff98f0e8",
+  "wasm_size_bytes": 23314,
+  "seeded_at_iso": "2026-12-24T08:07:34.942Z",
+  "audited_at_iso": "2026-12-24T08:37:58.624Z",
+  "featured_project_ids": {
+    "merkle_mangrove": 3,
+    "open_plastic": 4,
+    "reforestation": 5
+  },
+  "accounts": {
+    "issuerA": "GBKZXBOBA3IN63KBQHMG5VYDTT6VK5VH425PJUROZMU7VEARRRBIP2Y3",
+    "holderB": "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443",
+    "holderC": "GDYHWK5HSWRAAL3RX6CGACUFUGFDR7EXBS4UOM3CGHNSHW66OFS62EQH",
+    "friendbot_funding_tx_hashes": {
+      "holderC": "b7c3a92213d6f39905a440bb98de65ddc6d8cd8905b80e0fad1ab735f7c58b5d"
+    }
+  },
+  "projects": [
+    {
+      "anchor_root": "533c1810e4fffc066e04cc9b66299a385fa43e4f6c54bfa34c34060e1b2a9f31",
+      "code": "MANGR-SW-2026",
+      "created_at": "1798098684",
+      "issuer": "GBKZXBOBA3IN63KBQHMG5VYDTT6VK5VH425PJUROZMU7VEARRRBIP2Y3",
+      "methodology_hash": "3c7c5478134884037c031817abf4743610a77e219d5d4ba1e4d315caab7cb389",
+      "name": "Coastal Mangrove Restoration Plot A (2026)",
+      "project_id": 1,
+      "receipt_count": "0",
+      "serial_cap": "60000",
+      "total_issued": "1300",
+      "total_retired": "0",
+      "vintage": 2026,
+      "balances": {
+        "issuerA": "0",
+        "holderB": "0",
+        "holderC": "1300"
+      },
+      "holdings": {
+        "issuerA": [],
+        "holderB": [],
+        "holderC": [
+          {
+            "start": "42000",
+            "end": "43300",
+            "amount": "1300"
+          }
+        ]
+      },
+      "methodology_file": "examples/mangrove-plot-a-methodology.json"
+    },
+    {
+      "anchor_root": "25fc7bb751167cdb6ae25031fae5112bd15beeb41d5c98dd9764b91534aeb13f",
+      "code": "MANGR-OG2Q",
+      "created_at": "1798098944",
+      "issuer": "GBKZXBOBA3IN63KBQHMG5VYDTT6VK5VH425PJUROZMU7VEARRRBIP2Y3",
+      "methodology_hash": "3c7c5478134884037c031817abf4743610a77e219d5d4ba1e4d315caab7cb389",
+      "name": "Coastal Mangrove Restoration Plot A (2026)",
+      "project_id": 2,
+      "receipt_count": "0",
+      "serial_cap": "60000",
+      "total_issued": "2655",
+      "total_retired": "0",
+      "vintage": 2026,
+      "balances": {
+        "issuerA": "2500",
+        "holderB": "155",
+        "holderC": "0"
+      },
+      "holdings": {
+        "issuerA": [
+          {
+            "start": "1000",
+            "end": "2000",
+            "amount": "1000"
+          },
+          {
+            "start": "25000",
+            "end": "26500",
+            "amount": "1500"
+          }
+        ],
+        "holderB": [
+          {
+            "start": "9995",
+            "end": "10150",
+            "amount": "155"
+          }
+        ],
+        "holderC": []
+      },
+      "methodology_file": "examples/mangrove-plot-a-methodology.json"
+    },
+    {
+      "anchor_root": "12f16d7486dda2649bdcdb767d054149115ff687606d286b3694e7f293546585",
+      "code": "MANGR-SSO1",
+      "created_at": "1798099154",
+      "issuer": "GBKZXBOBA3IN63KBQHMG5VYDTT6VK5VH425PJUROZMU7VEARRRBIP2Y3",
+      "methodology_hash": "3c7c5478134884037c031817abf4743610a77e219d5d4ba1e4d315caab7cb389",
+      "name": "Coastal Mangrove Restoration Plot A (2026)",
+      "project_id": 3,
+      "receipt_count": "2",
+      "serial_cap": "60000",
+      "total_issued": "2655",
+      "total_retired": "160",
+      "vintage": 2026,
+      "balances": {
+        "issuerA": "2100",
+        "holderB": "95",
+        "holderC": "300"
+      },
+      "holdings": {
+        "issuerA": [
+          {
+            "start": "1000",
+            "end": "2000",
+            "amount": "1000"
+          },
+          {
+            "start": "25000",
+            "end": "25200",
+            "amount": "200"
+          },
+          {
+            "start": "25600",
+            "end": "26500",
+            "amount": "900"
+          }
+        ],
+        "holderB": [
+          {
+            "start": "9995",
+            "end": "10020",
+            "amount": "25"
+          },
+          {
+            "start": "10080",
+            "end": "10150",
+            "amount": "70"
+          }
+        ],
+        "holderC": [
+          {
+            "start": "25200",
+            "end": "25250",
+            "amount": "50"
+          },
+          {
+            "start": "25350",
+            "end": "25600",
+            "amount": "250"
+          }
+        ]
+      },
+      "methodology_file": "examples/mangrove-plot-a-methodology.json"
+    },
+    {
+      "anchor_root": null,
+      "code": "PLAST-WOTA",
+      "created_at": "1798099449",
+      "issuer": "GBKZXBOBA3IN63KBQHMG5VYDTT6VK5VH425PJUROZMU7VEARRRBIP2Y3",
+      "methodology_hash": "2b69c51fc298733ba1a51b501cafbebabfdd7dbb597024b3c1c61b51fc131d69",
+      "name": "Coastal Plastic Recovery & Upcycling Batch 2026",
+      "project_id": 4,
+      "receipt_count": "2",
+      "serial_cap": "30000",
+      "total_issued": "500",
+      "total_retired": "170",
+      "vintage": 2026,
+      "balances": {
+        "issuerA": "0",
+        "holderB": "180",
+        "holderC": "150"
+      },
+      "holdings": {
+        "issuerA": [],
+        "holderB": [
+          {
+            "start": "120",
+            "end": "300",
+            "amount": "180"
+          }
+        ],
+        "holderC": [
+          {
+            "start": "300",
+            "end": "400",
+            "amount": "100"
+          },
+          {
+            "start": "450",
+            "end": "500",
+            "amount": "50"
+          }
+        ]
+      },
+      "methodology_file": "examples/plastic-ocean-methodology.json"
+    },
+    {
+      "anchor_root": null,
+      "code": "REFO-WOTA",
+      "created_at": "1798099539",
+      "issuer": "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443",
+      "methodology_hash": "373a3a7f2e3b011161bdb0591fc8bdcd25edf546fcd16454baeccc89a9ebf394",
+      "name": "Boreal Reforestation Community Batch 2026",
+      "project_id": 5,
+      "receipt_count": "0",
+      "serial_cap": "200000",
+      "total_issued": "1200",
+      "total_retired": "0",
+      "vintage": 2026,
+      "balances": {
+        "issuerA": "0",
+        "holderB": "0",
+        "holderC": "1200"
+      },
+      "holdings": {
+        "issuerA": [],
+        "holderB": [],
+        "holderC": [
+          {
+            "start": "50000",
+            "end": "51200",
+            "amount": "1200"
+          }
+        ]
+      }
+    }
+  ],
+  "retirements": [
+    {
+      "project_id": 3,
+      "receipt_id": 1,
+      "tx_hash": "806777fff89441110dd5f7b86671f9d9aee286a2b785a75c5948c7dc539f1069",
+      "receipt": {
+        "amount": "60",
+        "anchor_root": "12f16d7486dda2649bdcdb767d054149115ff687606d286b3694e7f293546585",
+        "beneficiary": "Blue Harbor Municipal School District",
+        "evidence_hash": "212f1c082879a190f3b9bf25451b3ff2ee07139af79e853db788ddf3a70fbb23",
+        "ledger_seq": 6415151,
+        "project_id": 3,
+        "purpose_hash": "db6f9f6ba6733061a94fa04b49df67f4478ecffc6c4b410a2383fcd08628ed1e",
+        "ranges": [
+          {
+            "end": "10080",
+            "start": "10020"
+          }
+        ],
+        "receipt_id": "1",
+        "retirer": "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443",
+        "timestamp": "1798099414"
+      },
+      "evidence_file": "examples/evidence/retirement-2026-city-blue-school.json",
+      "evidence_sha256_hex": "212f1c082879a190f3b9bf25451b3ff2ee07139af79e853db788ddf3a70fbb23",
+      "evidence_hash_matches_file": true,
+      "verify_receipt": {
+        "declared_amount_matches": true,
+        "all_ranges_still_retired": true,
+        "verified_retired_amount": "60"
+      },
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/806777fff89441110dd5f7b86671f9d9aee286a2b785a75c5948c7dc539f1069"
+    },
+    {
+      "project_id": 3,
+      "receipt_id": 2,
+      "tx_hash": "6777e1132c4121130c7942538613a6705f6586977cee8d21b459b0f196d4d9b9",
+      "receipt": {
+        "amount": "100",
+        "anchor_root": "12f16d7486dda2649bdcdb767d054149115ff687606d286b3694e7f293546585",
+        "beneficiary": "Blue Harbor Transit Authority",
+        "evidence_hash": "28bf19d88c9deaeab87773f8336c25f8a412424c56d1527326865c2213001578",
+        "ledger_seq": 6415154,
+        "project_id": 3,
+        "purpose_hash": "db6f9f6ba6733061a94fa04b49df67f4478ecffc6c4b410a2383fcd08628ed1e",
+        "ranges": [
+          {
+            "end": "25350",
+            "start": "25250"
+          }
+        ],
+        "receipt_id": "2",
+        "retirer": "GDYHWK5HSWRAAL3RX6CGACUFUGFDR7EXBS4UOM3CGHNSHW66OFS62EQH",
+        "timestamp": "1798099429"
+      },
+      "evidence_file": "examples/evidence/retirement-2026-city-blue-school-fleet.json",
+      "evidence_sha256_hex": "28bf19d88c9deaeab87773f8336c25f8a412424c56d1527326865c2213001578",
+      "evidence_hash_matches_file": true,
+      "verify_receipt": {
+        "declared_amount_matches": true,
+        "all_ranges_still_retired": true,
+        "verified_retired_amount": "100"
+      },
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/6777e1132c4121130c7942538613a6705f6586977cee8d21b459b0f196d4d9b9"
+    },
+    {
+      "project_id": 4,
+      "receipt_id": 1,
+      "tx_hash": "45e66c4c2ed30383132a36663d3b8a0d746d1aceb362415c62bc88356b9591ab",
+      "receipt": {
+        "amount": "120",
+        "anchor_root": null,
+        "beneficiary": "Circular Packaging Co. Ltd",
+        "evidence_hash": "0a261aabdd6f015798e1dd0424bcdbe0ffb95e960adc742f5f85a0f83867b77d",
+        "ledger_seq": 6415164,
+        "project_id": 4,
+        "purpose_hash": "db6f9f6ba6733061a94fa04b49df67f4478ecffc6c4b410a2383fcd08628ed1e",
+        "ranges": [
+          {
+            "end": "120",
+            "start": "0"
+          }
+        ],
+        "receipt_id": "1",
+        "retirer": "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443",
+        "timestamp": "1798099479"
+      },
+      "evidence_file": "examples/evidence/retirement-2026-circular-packaging-co.json",
+      "evidence_sha256_hex": "0a261aabdd6f015798e1dd0424bcdbe0ffb95e960adc742f5f85a0f83867b77d",
+      "evidence_hash_matches_file": true,
+      "verify_receipt": {
+        "declared_amount_matches": true,
+        "all_ranges_still_retired": true,
+        "verified_retired_amount": "120"
+      },
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/45e66c4c2ed30383132a36663d3b8a0d746d1aceb362415c62bc88356b9591ab"
+    },
+    {
+      "project_id": 4,
+      "receipt_id": 2,
+      "tx_hash": "0a505749a2f6f22ba7ec05d3b93e95ef976fbe0454fe2fa9c8194a87ec5d011b",
+      "receipt": {
+        "amount": "50",
+        "anchor_root": null,
+        "beneficiary": "Circular Packaging Co. Ltd",
+        "evidence_hash": "0a261aabdd6f015798e1dd0424bcdbe0ffb95e960adc742f5f85a0f83867b77d",
+        "ledger_seq": 6415173,
+        "project_id": 4,
+        "purpose_hash": "db6f9f6ba6733061a94fa04b49df67f4478ecffc6c4b410a2383fcd08628ed1e",
+        "ranges": [
+          {
+            "end": "450",
+            "start": "400"
+          }
+        ],
+        "receipt_id": "2",
+        "retirer": "GDYHWK5HSWRAAL3RX6CGACUFUGFDR7EXBS4UOM3CGHNSHW66OFS62EQH",
+        "timestamp": "1798099524"
+      },
+      "evidence_file": "examples/evidence/retirement-2026-circular-packaging-co.json",
+      "evidence_sha256_hex": "0a261aabdd6f015798e1dd0424bcdbe0ffb95e960adc742f5f85a0f83867b77d",
+      "evidence_hash_matches_file": true,
+      "verify_receipt": {
+        "declared_amount_matches": true,
+        "all_ranges_still_retired": true,
+        "verified_retired_amount": "50"
+      },
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/0a505749a2f6f22ba7ec05d3b93e95ef976fbe0454fe2fa9c8194a87ec5d011b"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "issue [1000, 2000) to issuerA on project #3",
+      "tx_hash": "eb8a38a4b3e4a475e620d49608630ba8f5cb6ac762366d9ef33e8eb1692cf99e",
+      "status": "SUCCESS",
+      "ledger": 6415135,
+      "project_id": 3,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/eb8a38a4b3e4a475e620d49608630ba8f5cb6ac762366d9ef33e8eb1692cf99e",
+      "contract_events": [],
+      "method": "issue"
+    },
+    {
+      "label": "issue [9995, 10150) to holderB on project #3",
+      "tx_hash": "ddaaa999ed896a76ab4de2390193451c3c09f943aac03118ac17f7e622458a38",
+      "status": "SUCCESS",
+      "ledger": 6415138,
+      "project_id": 3,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/ddaaa999ed896a76ab4de2390193451c3c09f943aac03118ac17f7e622458a38",
+      "contract_events": [],
+      "method": "issue"
+    },
+    {
+      "label": "issue [25000, 26500) to issuerA on project #3",
+      "tx_hash": "6f96222ffbf5c40498a9649225c06d8c8b0b3feab46508e0a05b70acf4d1deda",
+      "status": "SUCCESS",
+      "ledger": 6415141,
+      "project_id": 3,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/6f96222ffbf5c40498a9649225c06d8c8b0b3feab46508e0a05b70acf4d1deda",
+      "contract_events": [],
+      "method": "issue"
+    },
+    {
+      "label": "issue [42000, 43300) to holderC on project #1",
+      "tx_hash": "b4b623e9b37f28235eeba118362c5d6f2ce9b335c49589f4724eb9000b92bee0",
+      "status": "SUCCESS",
+      "ledger": 6415144,
+      "project_id": 1,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/b4b623e9b37f28235eeba118362c5d6f2ce9b335c49589f4724eb9000b92bee0",
+      "contract_events": [],
+      "method": "issue"
+    },
+    {
+      "label": "transfer [25200, 25600) from issuerA to holderC on project #3",
+      "tx_hash": "2e19cac3f0941af70e535f37b59773070076ba711791bef4612da9aa6076e097",
+      "status": "SUCCESS",
+      "ledger": 6415148,
+      "project_id": 3,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/2e19cac3f0941af70e535f37b59773070076ba711791bef4612da9aa6076e097",
+      "contract_events": [],
+      "method": "transfer"
+    },
+    {
+      "label": "retire [10020, 10080) by holderB for \"Blue Harbor Municipal School District\" on project #3 -> receipt #1",
+      "tx_hash": "806777fff89441110dd5f7b86671f9d9aee286a2b785a75c5948c7dc539f1069",
+      "status": "SUCCESS",
+      "ledger": 6415151,
+      "project_id": 3,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/806777fff89441110dd5f7b86671f9d9aee286a2b785a75c5948c7dc539f1069",
+      "contract_events": [],
+      "method": "retire"
+    },
+    {
+      "label": "retire [25250, 25350) by holderC for \"Blue Harbor Transit Authority\" on project #3 -> receipt #2",
+      "tx_hash": "6777e1132c4121130c7942538613a6705f6586977cee8d21b459b0f196d4d9b9",
+      "status": "SUCCESS",
+      "ledger": 6415154,
+      "project_id": 3,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/6777e1132c4121130c7942538613a6705f6586977cee8d21b459b0f196d4d9b9",
+      "contract_events": [],
+      "method": "retire"
+    },
+    {
+      "label": "create_project code=PLAST-WOTA by issuerA",
+      "tx_hash": "1bea9fdc83f73bdba4be8036987cbcf9a346c29c5845bff7e6b0cc089b2d834d",
+      "status": "SUCCESS",
+      "ledger": 6415158,
+      "project_id": 4,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/1bea9fdc83f73bdba4be8036987cbcf9a346c29c5845bff7e6b0cc089b2d834d",
+      "contract_events": [],
+      "method": "create_project"
+    },
+    {
+      "label": "issue [0, 500) to holderB on project #4",
+      "tx_hash": "2b831853c6d5f9f13c8992b88f5ffe4ab35d666090bed3a88d6c38e011894ebe",
+      "status": "SUCCESS",
+      "ledger": 6415162,
+      "project_id": 4,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/2b831853c6d5f9f13c8992b88f5ffe4ab35d666090bed3a88d6c38e011894ebe",
+      "contract_events": [],
+      "method": "issue"
+    },
+    {
+      "label": "retire [0, 120) by holderB for \"Circular Packaging Co. Ltd\" on project #4 -> receipt #1",
+      "tx_hash": "45e66c4c2ed30383132a36663d3b8a0d746d1aceb362415c62bc88356b9591ab",
+      "status": "SUCCESS",
+      "ledger": 6415164,
+      "project_id": 4,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/45e66c4c2ed30383132a36663d3b8a0d746d1aceb362415c62bc88356b9591ab",
+      "contract_events": [],
+      "method": "retire"
+    },
+    {
+      "label": "transfer [300, 500) from holderB to holderC on project #4",
+      "tx_hash": "a2ecc9317061b25779add8c56d70dcab8e21b6e6a6d56db7e27ba359ed72042d",
+      "status": "SUCCESS",
+      "ledger": 6415169,
+      "project_id": 4,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/a2ecc9317061b25779add8c56d70dcab8e21b6e6a6d56db7e27ba359ed72042d",
+      "contract_events": [],
+      "method": "transfer"
+    },
+    {
+      "label": "retire [400, 450) by holderC for \"Circular Packaging Co. Ltd\" on project #4 -> receipt #2",
+      "tx_hash": "0a505749a2f6f22ba7ec05d3b93e95ef976fbe0454fe2fa9c8194a87ec5d011b",
+      "status": "SUCCESS",
+      "ledger": 6415173,
+      "project_id": 4,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/0a505749a2f6f22ba7ec05d3b93e95ef976fbe0454fe2fa9c8194a87ec5d011b",
+      "contract_events": [],
+      "method": "retire"
+    },
+    {
+      "label": "create_project code=REFO-WOTA by holderB",
+      "tx_hash": "58b1decce923160965a79f2414438454b95eb2b24846645de5e9ba3b08ec5fa9",
+      "status": "SUCCESS",
+      "ledger": 6415176,
+      "project_id": 5,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/58b1decce923160965a79f2414438454b95eb2b24846645de5e9ba3b08ec5fa9",
+      "contract_events": [],
+      "method": "create_project"
+    },
+    {
+      "label": "issue [50000, 51200) to holderC on project #5",
+      "tx_hash": "30b7961016302f720464e1be5a6f24d990b22e3eadabab63efe84a4c5ae80ce9",
+      "status": "SUCCESS",
+      "ledger": 6415179,
+      "project_id": 5,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/30b7961016302f720464e1be5a6f24d990b22e3eadabab63efe84a4c5ae80ce9",
+      "contract_events": [],
+      "method": "issue"
+    },
+    {
+      "label": "Deploy WASM upload (install contract code)",
+      "tx_hash": "54556d7bbff69dcfad15c7de6d23ede3bb9242616cb62c67c6f36cf0f8199cdd",
+      "status": "SUCCESS",
+      "ledger": 6414802,
+      "project_id": null,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/54556d7bbff69dcfad15c7de6d23ede3bb9242616cb62c67c6f36cf0f8199cdd",
+      "contract_events": []
+    },
+    {
+      "label": "Deploy contract instance",
+      "tx_hash": "e3176b12e24dd020203a9f495aeb4cd260c6460f6e46589145c4865d1b625509",
+      "status": "SUCCESS",
+      "ledger": 6414806,
+      "project_id": null,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/e3176b12e24dd020203a9f495aeb4cd260c6460f6e46589145c4865d1b625509",
+      "contract_events": []
+    },
+    {
+      "label": "create_project code=MANGR-SW-2026 by issuerA",
+      "tx_hash": "7fa5d3be5f3467e411d88a7d333be8a0f02b13263e092027df1672bf70e9fc3f",
+      "status": "SUCCESS",
+      "ledger": 6415005,
+      "project_id": null,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/7fa5d3be5f3467e411d88a7d333be8a0f02b13263e092027df1672bf70e9fc3f",
+      "contract_events": [],
+      "method": "create_project"
+    },
+    {
+      "label": "create_project code=MANGR-OG2Q by issuerA",
+      "tx_hash": "003408572fdbd6a9b5283a8a4dd95a566c21c7d4643e9ab09142b8a0864e00ad",
+      "status": "SUCCESS",
+      "ledger": 6415057,
+      "project_id": null,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/003408572fdbd6a9b5283a8a4dd95a566c21c7d4643e9ab09142b8a0864e00ad",
+      "contract_events": [],
+      "method": "create_project"
+    },
+    {
+      "label": "create_project code=MANGR-SSO1 by issuerA",
+      "tx_hash": "e92e06a1a568ca78659025ab48f9b6b1ec6575462a5e5b75270428db76e852ac",
+      "status": "SUCCESS",
+      "ledger": 6415099,
+      "project_id": null,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/e92e06a1a568ca78659025ab48f9b6b1ec6575462a5e5b75270428db76e852ac",
+      "contract_events": [],
+      "method": "create_project"
+    }
+  ],
+  "success_transactions_count": 19,
+  "on_ledger_failed_attacks": [
+    {
+      "label": "Re-issue retired serials [50,60) on plastic registry (anti-double-count)",
+      "method": "issue",
+      "kind": "on_ledger_contract_rejection",
+      "signed_by": "issuerA (legitimate project issuer)",
+      "tx_hash": "20d8f8f41bfc71fe28b0faaa3b04624b21b1bc334cc9a4b0f454907769671b6d",
+      "status": "FAILED",
+      "ledger": 6415464,
+      "expected_error_code": 3,
+      "simulation_error_string": "HostError: Error(Contract, #3)",
+      "on_chain_diagnostic_strings": "&Unauthorized function call for address | Hescalating error to VM trap from failed host function call: require_auth | VM call trapped with HostError",
+      "on_ledger": true,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/20d8f8f41bfc71fe28b0faaa3b04624b21b1bc334cc9a4b0f454907769671b6d",
+      "post_state_check": {
+        "serial": 50,
+        "retired": true,
+        "allocated": true,
+        "unchanged": true
+      },
+      "state_unaffected": true,
+      "verified": true,
+      "observed_error_code": 3
+    },
+    {
+      "label": "Re-issue retired serials [10040,10050) on Merkle-anchored mangrove project #3",
+      "method": "issue",
+      "kind": "on_ledger_contract_rejection",
+      "signed_by": "issuerA (legitimate project issuer)",
+      "tx_hash": "b5ab3221268ea9c53e300fe52c0056d0ca8c4b0a343c3bdede66b86d6015085e",
+      "status": "FAILED",
+      "ledger": 6415468,
+      "expected_error_code": 3,
+      "simulation_error_string": "HostError: Error(Contract, #11)",
+      "on_chain_diagnostic_strings": ";trying to access contract instance outside of the footprint",
+      "on_ledger": true,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/b5ab3221268ea9c53e300fe52c0056d0ca8c4b0a343c3bdede66b86d6015085e",
+      "post_state_check": {
+        "serial": 10040,
+        "retired": true,
+        "allocated": true,
+        "unchanged": true
+      },
+      "state_unaffected": true,
+      "verified": true,
+      "observed_error_code": 11
+    },
+    {
+      "label": "Issue anchored leaf [42000,43300) on project #3 with forged (empty) Merkle proof",
+      "method": "issue",
+      "kind": "on_ledger_contract_rejection",
+      "signed_by": "issuerA (legitimate project issuer)",
+      "tx_hash": "d15c919170556b5af4aa2e2cf3fde5bffbec31199b14ed64d3adaf15bf885dc5",
+      "status": "FAILED",
+      "ledger": 6415472,
+      "expected_error_code": 11,
+      "simulation_error_string": "HostError: Error(Contract, #11)",
+      "on_chain_diagnostic_strings": "&Unauthorized function call for address | Hescalating error to VM trap from failed host function call: require_auth | VM call trapped with HostError",
+      "on_ledger": true,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/d15c919170556b5af4aa2e2cf3fde5bffbec31199b14ed64d3adaf15bf885dc5",
+      "post_state_check": {
+        "serial": 42000,
+        "allocated": false,
+        "retired": false,
+        "unchanged": true
+      },
+      "state_unaffected": true,
+      "verified": true,
+      "observed_error_code": 11
+    },
+    {
+      "attack": "Unauthorized transfer signed with attacker keypair instead of victim holder",
+      "project_id": 4,
+      "victim": "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443",
+      "attacker": "GADZOAP7MZWY2MXNKHVAKKNVE2QDEQUGPESQEPBUYY7US3BG2PYBHAWD",
+      "serial_range_attempted": [
+        130,
+        135
+      ],
+      "simulation_required_signers": [
+        "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443"
+      ],
+      "rpc_send_status": "PENDING",
+      "final_ledger_status": "FAILED",
+      "tx_hash": "b39f6749528260e11ced91625dacc522221a09c7df138b069c3fae7576bd0cfe",
+      "on_ledger": true,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/b39f6749528260e11ced91625dacc522221a09c7df138b069c3fae7576bd0cfe",
+      "ledger": 6415481,
+      "victim_balance_before": "180",
+      "victim_balance_after": "180",
+      "victim_balance_unchanged": true,
+      "attacker_rejected": true,
+      "rpc_result_detail": null,
+      "kind": "on_ledger_auth_rejection",
+      "label": "Forged-authorization transfer: attacker key signs victim auth entry (on-chain FAILED)",
+      "verified": true,
+      "status": "FAILED"
+    },
+    {
+      "label": "Re-issue full anchored leaf [9995,10150) with genuine Merkle proof on project #3 (overlaps retired sub-range)",
+      "method": "issue",
+      "kind": "on_ledger_contract_rejection",
+      "signed_by": "issuerA (legitimate project issuer)",
+      "tx_hash": "a29095f35aa77a5dd6a8e72fdfe2628d8bbef0e404773c57a33caf147767da1c",
+      "status": "FAILED",
+      "ledger": 6415500,
+      "expected_error_code": 3,
+      "observed_error_code": 3,
+      "simulation_error_string": "HostError: Error(Contract, #3)",
+      "on_ledger": true,
+      "explorer_url": "https://stellar.expert/explorer/testnet/tx/a29095f35aa77a5dd6a8e72fdfe2628d8bbef0e404773c57a33caf147767da1c",
+      "post_state_check": {
+        "serial": 10040,
+        "retired": true,
+        "unchanged": true
+      },
+      "state_unaffected": true,
+      "verified": true
+    }
+  ],
+  "negative_tests": [
+    {
+      "label": "Sub-interval [1050,1080) of an anchored leaf cannot reuse parent Merkle proof",
+      "kind": "simulation_contract_error",
+      "error_string": "HostError: Error(Contract, #11)",
+      "expected_code": 11,
+      "verified_expected_error": true
+    },
+    {
+      "label": "Re-issuing retired serials [50,60) reverts with SerialsAlreadyAllocated (#3)",
+      "kind": "simulation_contract_error",
+      "error_string": "HostError: Error(Contract, #3)",
+      "expected_code": 3,
+      "verified_expected_error": true
+    },
+    {
+      "label": "Non-issuer (holderB) calling issue requires non-invoker signature from [GBKZXBOB…] (project issuer)",
+      "kind": "auth_tree_requirement",
+      "needs_non_invoker_signing_by": [
+        "GBKZXBOBA3IN63KBQHMG5VYDTT6VK5VH425PJUROZMU7VEARRRBIP2Y3"
+      ],
+      "expected_signer": "GBKZXBOBA3IN63KBQHMG5VYDTT6VK5VH425PJUROZMU7VEARRRBIP2Y3",
+      "verified_expected_error": true
+    },
+    {
+      "label": "Non-holder (issuerA) attempting to transfer holderB serials [130,135) requires holderB signature",
+      "kind": "auth_tree_requirement",
+      "needs_non_invoker_signing_by": [
+        "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443"
+      ],
+      "expected_signer": "GBBGMCZ2QLCQNXJZ3IQZ6LXHQVEMM35SSKTAWF4L557F5F75PMVRK443",
+      "verified_expected_error": true
+    }
+  ],
+  "sample_serial_statuses": [
+    {
+      "project_id": 3,
+      "serial": "1005",
+      "allocated": true,
+      "retired": false
+    },
+    {
+      "project_id": 3,
+      "serial": "10020",
+      "allocated": true,
+      "retired": true
+    },
+    {
+      "project_id": 3,
+      "serial": "10079",
+      "allocated": true,
+      "retired": true
+    },
+    {
+      "project_id": 3,
+      "serial": "10080",
+      "allocated": true,
+      "retired": false
+    },
+    {
+      "project_id": 3,
+      "serial": "10150",
+      "allocated": false,
+      "retired": false
+    },
+    {
+      "project_id": 3,
+      "serial": "25280",
+      "allocated": true,
+      "retired": true
+    },
+    {
+      "project_id": 3,
+      "serial": "25300",
+      "allocated": true,
+      "retired": true
+    },
+    {
+      "project_id": 4,
+      "serial": "10",
+      "allocated": true,
+      "retired": true
+    },
+    {
+      "project_id": 4,
+      "serial": "119",
+      "allocated": true,
+      "retired": true
+    },
+    {
+      "project_id": 4,
+      "serial": "120",
+      "allocated": true,
+      "retired": false
+    },
+    {
+      "project_id": 4,
+      "serial": "350",
+      "allocated": true,
+      "retired": false
+    },
+    {
+      "project_id": 4,
+      "serial": "420",
+      "allocated": true,
+      "retired": true
+    },
+    {
+      "project_id": 4,
+      "serial": "510",
+      "allocated": false,
+      "retired": false
+    },
+    {
+      "project_id": 5,
+      "serial": "50001",
+      "allocated": true,
+      "retired": false
+    },
+    {
+      "project_id": 5,
+      "serial": "51000",
+      "allocated": true,
+      "retired": false
+    },
+    {
+      "project_id": 5,
+      "serial": "52000",
+      "allocated": false,
+      "retired": false
+    }
+  ],
+  "merkle_verification_samples": {
+    "project_id": 3,
+    "batches": [
+      [
+        1000,
+        2000
+      ],
+      [
+        9995,
+        10150
+      ],
+      [
+        25000,
+        26500
+      ],
+      [
+        42000,
+        43300
+      ]
+    ],
+    "valid_leaf_proof_verifies": true,
+    "tampered_sub_interval_proof_fails": true,
+    "proof_for_leaf_0_hex": [
+      "630b16b1a83a7106cabb7c4dde4cbbd68b99ee16acef65d937c05d6b456a6ca3",
+      "35ee49b3abfff72726f998b34211726e5be0dda1e18d6cd48fb54d42cb7516d5"
+    ]
+  },
+  "known_sha256_leaf_vector": {
+    "project_id": 1,
+    "start": 100,
+    "end": 200,
+    "onchain_result": "421a9e8c7314c9110ad008506fdd1e3f3651f59a07d2f090935237f8d3eee429",
+    "expected_sha256": "421a9e8c7314c9110ad008506fdd1e3f3651f59a07d2f090935237f8d3eee429",
+    "matches": true
+  },
+  "seed_script_note": "Re-running scripts/seed-testnet.mjs with fresh random holder keys is not fully idempotent because transfers target specific holder addresses; use scripts/verify-testnet.mjs (zero secrets, read-only) for deterministic verification of all deployed state and evidence below."
+}

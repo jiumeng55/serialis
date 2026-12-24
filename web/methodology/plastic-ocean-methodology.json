@@ -1,0 +1,9 @@
+{
+  "project_code": "PLASTIC-OC-26",
+  "title": "Coastal Plastic Recovery & Upcycling Batch 2026 - Serial Methodology Summary",
+  "vintage": 2026,
+  "unit_definition": "1 serial = 1 kg verified collected ocean-bound plastic attribute certificate",
+  "serial_cap": 30000,
+  "anchoring": "Open registry mode (anchor_root = None): issuer can issue any unallocated serial in [0, serial_cap), but never re-issue retired serials",
+  "disclaimer": "Demonstration dataset for Stellar Hacks: Full Orbit on Stellar Testnet."
+}

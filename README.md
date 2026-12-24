@@ -18,7 +18,7 @@ Built for **Stellar Hacks: Full Orbit** (DoraHacks).
 | Resource | Link |
 |---|---|
 | **Live Interactive Demo (GitHub Pages)** | **https://jiumeng55.github.io/serialis/** *(auto-deployed from `/web` by `.github/workflows/pages.yml` — includes a built-in **60-second Judge Guided Tour**; append `?clean=1` for pure-English technical UI without browser auto-translation)* |
-| **Demo Video (80s Live Walkthrough)** | **[Watch / Download MP4](https://raw.githubusercontent.com/jiumeng55/serialis/main/docs/Serialis-Stellar-Live-Demo.mp4)** *(79.6s · 1600×900 · recorded live in a real browser against official Stellar Testnet RPC; also bundled in [Release v1.0.0](https://github.com/jiumeng55/serialis/releases/tag/v1.0.0))* |
+| **Demo Video (80s Live Walkthrough)** | **[▶ Watch Online — Click Play](https://github.com/jiumeng55/serialis/releases/tag/v1.0.0)** · [Download MP4](https://github.com/jiumeng55/serialis/releases/download/v1.0.0/Serialis-Stellar-Live-Demo.mp4) *(79.6s · 1600×900 · recorded live in a real browser against official Stellar Testnet RPC — click-to-play inline on the [Release v1.0.0](https://github.com/jiumeng55/serialis/releases/tag/v1.0.0) page, no login required)* |
 | **Contract on Stellar Expert** | [CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW](https://stellar.expert/explorer/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW) |
 | **Interact in Stellar Lab** | [Open Contract in Stellar Lab](https://lab.stellar.org/r/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW) |
 | **Zero-Secret Verification Report** | [`deployments/verification-report.json`](./deployments/verification-report.json) |
@@ -27,7 +27,7 @@ Built for **Stellar Hacks: Full Orbit** (DoraHacks).
 
 ### ⚡ Built-In 60-Second Judge Guided Tour (One Click Each, Real RPC + WebCrypto)
 
-> 🎥 **Recorded live demo video (80s):** [`docs/Serialis-Stellar-Live-Demo.mp4`](./docs/Serialis-Stellar-Live-Demo.mp4) — end-to-end real-browser walkthrough of all four live checks, cursor clicks, and WebCrypto proofs (SHA-256 `5ffe69f6…a31d`).
+> 🎥 **Recorded live demo video (80s):** **[▶ Watch inline on Release v1.0.0](https://github.com/jiumeng55/serialis/releases/tag/v1.0.0)** (or [direct MP4 download](https://github.com/jiumeng55/serialis/releases/download/v1.0.0/Serialis-Stellar-Live-Demo.mp4) · also in [`docs/Serialis-Stellar-Live-Demo.mp4`](./docs/Serialis-Stellar-Live-Demo.mp4)) — end-to-end real-browser walkthrough of all four live checks, cursor clicks, and WebCrypto proofs (SHA-256 `5ffe69f6…a31d`).
 
 Open the demo and press **▶ Auto-Play All 4 Checks**, or click any of the four cards individually. Nothing is pre-rendered on click: each check runs against live Stellar Testnet RPC or computes WebCrypto SHA-256 on the actual bundled files in real time, with honest fallback messaging if RPC is unreachable.
 

@@ -1,0 +1,10 @@
+{
+  "evidence_title": "Plastic Circularity Claim Dossier - Circular Packaging Co.",
+  "beneficiary": "Circular Packaging Co. Ltd",
+  "purpose": "Plastic footprint mitigation claim for Q4 2026 packaging batch",
+  "project_code": "PLASTIC-OC-26",
+  "serial_block_target": "[0, 120)",
+  "quantity": 120,
+  "evidence_date_utc": "2026-12-24",
+  "attestation": "Synthetic demonstration attestation for testing anti-double-counting of non-fungible serials."
+}

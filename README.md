@@ -17,12 +17,27 @@ Built for **Stellar Hacks: Full Orbit** (DoraHacks).
 
 | Resource | Link |
 |---|---|
-| **Live Interactive Demo (GitHub Pages)** | **https://jiumeng55.github.io/serialis/** *(auto-deployed from `/web` by `.github/workflows/pages.yml`)* |
+| **Live Interactive Demo (GitHub Pages)** | **https://jiumeng55.github.io/serialis/** *(auto-deployed from `/web` by `.github/workflows/pages.yml` — includes a built-in **60-second Judge Guided Tour**; append `?clean=1` for pure-English technical UI without browser auto-translation)* |
 | **Contract on Stellar Expert** | [CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW](https://stellar.expert/explorer/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW) |
 | **Interact in Stellar Lab** | [Open Contract in Stellar Lab](https://lab.stellar.org/r/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW) |
 | **Zero-Secret Verification Report** | [`deployments/verification-report.json`](./deployments/verification-report.json) |
 | **Human-Readable Evidence Summary** | [`deployments/testnet-summary.md`](./deployments/testnet-summary.md) |
 | **Machine-Readable Chain Manifest** | [`deployments/testnet.json`](./deployments/testnet.json) |
+
+### ⚡ Built-In 60-Second Judge Guided Tour (One Click Each, Real RPC + WebCrypto)
+
+Open the demo and press **▶ Auto-Play All 4 Checks**, or click any of the four cards individually. Nothing is pre-rendered on click: each check runs against live Stellar Testnet RPC or computes WebCrypto SHA-256 on the actual bundled files in real time, with honest fallback messaging if RPC is unreachable.
+
+| # | One-Click Check | What Actually Executes Live |
+|---|---|---|
+| **01** | **Re-issue retired serials `[50, 60)`** | Live `simulateTransaction` of `issue` on Project #4 → official RPC returns contract trap **`Error(Contract, #3)` (`SerialsAlreadyAllocated`)** — plus live `getTransaction` check of historical on-ledger attack A1 (`RPC: FAILED`, ledger `6415464`). Nothing signed or broadcast. |
+| **02** | **Tamper evidence (`Harbor → HarboR`)** | Hashes the real bundled retirement JSON via WebCrypto (`MATCHES ON-CHAIN`), alters **one character in memory only** (`HASH MISMATCH`), and runs live `verify_receipt(3, 1)` on-chain (`STILL VALID ON-CHAIN`). Includes one-click restore. |
+| **03** | **Query all 5 on-ledger attacks live** | Calls official RPC `getTransaction` on all 5 adversarial transaction hashes in parallel and confirms **`5 / 5 RPC: FAILED`** on ledgers `6415464`–`6415500`. |
+| **04** | **Merkle proof & `+10` tamper on-chain** | Computes domain-separated SHA-256 Merkle root in browser, calls live on-chain `verify_anchor` for the genuine leaf (`true`), then shifts Leaf 0 start by `+10` and calls `verify_anchor` again (`false`). |
+
+| Guided Tour Panel (Checks 01–02 Completed Live) | Live Proof Results (5/5 `RPC: FAILED` & `verify_anchor` `true → false`) |
+|---|---|
+| ![Judge guided tour panel with live RPC results](./docs/screenshots/06-judge-tour.png) | ![Four completed live checks showing on-ledger FAILED and verify_anchor results](./docs/screenshots/07-judge-tour-results.png) |
 
 ### 📸 Live Frontend Screenshots (Verified in Real Browser with `LIVE Stellar Testnet RPC`)
 

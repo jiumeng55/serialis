@@ -1,0 +1,33 @@
+{
+  "name": "serialis",
+  "version": "1.0.0",
+  "description": "Serialis — serial-interval anti-double-counting environmental attribute registry on Stellar Soroban",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiumeng55/serialis.git"
+  },
+  "homepage": "https://jiumeng55.github.io/serialis/",
+  "keywords": [
+    "stellar",
+    "soroban",
+    "environmental-credits",
+    "anti-double-counting",
+    "merkle-tree",
+    "carbon-registry"
+  ],
+  "scripts": {
+    "seed:testnet": "node scripts/seed-testnet.mjs",
+    "verify:testnet": "node scripts/verify-testnet.mjs",
+    "attack:testnet": "node scripts/attack-evidence.mjs",
+    "web:snapshot": "node scripts/build-web-snapshot.mjs",
+    "web:serve": "node scripts/serve-web.mjs",
+    "summary": "node scripts/render-summary.mjs",
+    "test": "cargo test --workspace --locked"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^16.0.0"
+  }
+}

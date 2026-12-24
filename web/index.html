@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serialis — Anti-Double-Counting Serial Interval Ledger on Stellar</title>
+  <meta name="description" content="Serialis is a Soroban registry that tracks environmental credits at individual serial-number intervals. Merkle-anchored issuance, explicit transfers, permanent retirement receipts, and on-chain proof against re-issuance." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#g1)"/>
+            <path d="M11 14h13a4 4 0 0 1 0 8H16a4 4 0 0 0 0 8h13" stroke="#07111f" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="29" cy="12" r="3" fill="#07111f"/>
+            <defs><linearGradient id="g1" x1="2" y1="2" x2="38" y2="38"><stop stop-color="#34d399"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Serialis</div>
+          <div class="brand-sub">Serial-Interval Provenance on Soroban</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="net-badge" class="badge badge-loading" title="Current data source for on-chain reads">
+          <span class="dot"></span><span id="net-badge-text">Connecting to Stellar Testnet…</span>
+        </span>
+        <a class="btn btn-ghost btn-sm" href="https://stellar.expert/explorer/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW" target="_blank" rel="noopener">Stellar Expert ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://lab.stellar.org/r/testnet/contract/CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW" target="_blank" rel="noopener">Stellar Lab ↗</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/jiumeng55/serialis" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Stellar Hacks: Full Orbit · Live Testnet Deployment</div>
+        <h1>Every credit has a serial number.<br /><span class="accent">Every retirement leaves a permanent, unreissuable scar.</span></h1>
+        <p class="lead">
+          Fungible tokens can hide double-counting inside fungible pools. <strong>Serialis</strong> tracks environmental credits at the
+          <strong>exact serial-number interval</strong> <code>[start, end)</code> — anchoring supply batches with Merkle roots, transferring ranges between wallets,
+          and retiring serials forever so <em>no one, not even the issuer, can ever mint them again.</em>
+        </p>
+        <div class="hero-cta">
+          <a href="#receipt-lab" class="btn btn-primary">Verify a Retirement Receipt</a>
+          <a href="#attack-board" class="btn btn-secondary">See On-Chain Attack Rejections (5)</a>
+        </div>
+      </div>
+      <div class="hero-card card">
+        <div class="card-kicker">Deployed Contract (Stellar Testnet)</div>
+        <code id="contract-id-full" class="mono-block">CCKCDDVIDEWPMTBMYWUO7JAVXFF2H7TVTILAF2NUT2BORMEBJN6OQVJW</code>
+        <div class="kv-row"><span>WASM SHA-256</span><code id="wasm-hash-short" class="mono">…</code></div>
+        <div class="kv-row"><span>Permission model</span><strong>Per-project issuer · Zero admin backdoor</strong></div>
+        <div class="kv-row"><span>Interval model</span><strong>Half-open <code>[start, end)</code> · Immutable retirement</strong></div>
+        <div class="hero-mini-links">
+          <button class="link-btn" id="btn-copy-contract">Copy Contract ID</button>
+          <a href="https://stellar.expert/explorer/testnet/tx/e3176b12e24dd020203a9f495aeb4cd260c6460f6e46589145c4865d1b625509" target="_blank" rel="noopener" class="link-a">Deploy tx ↗</a>
+          <a href="https://stellar.expert/explorer/testnet/tx/54556d7bbff69dcfad15c7de6d23ede3bb9242616cb62c67c6f36cf0f8199cdd" target="_blank" rel="noopener" class="link-a">WASM upload tx ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI STRIP -->
+    <section class="kpi-grid" id="kpi-grid">
+      <div class="card kpi"><div class="kpi-val" id="kpi-projects">—</div><div class="kpi-label">On-Chain Projects</div><div class="kpi-sub">Merkle-anchored &amp; open registries</div></div>
+      <div class="card kpi"><div class="kpi-val" id="kpi-issued">—</div><div class="kpi-label">Total Units Issued</div><div class="kpi-sub" id="kpi-issued-sub">Across all registries</div></div>
+      <div class="card kpi kpi-retired"><div class="kpi-val" id="kpi-retired">—</div><div class="kpi-label">Permanently Retired</div><div class="kpi-sub">Can never re-enter circulation</div></div>
+      <div class="card kpi"><div class="kpi-val" id="kpi-receipts">—</div><div class="kpi-label">Verified Receipts</div><div class="kpi-sub">Bound to SHA-256 evidence files</div></div>
+      <div class="card kpi kpi-attack"><div class="kpi-val">5 / 19</div><div class="kpi-label">Failed Attacks / Success Txs</div><div class="kpi-sub">Real on-ledger <code>FAILED</code> rejections</div></div>
+    </section>
+
+    <!-- NAV TABS -->
+    <nav class="section-nav">
+      <a href="#explorer">1 · Serial Explorer</a>
+      <a href="#receipt-lab">2 · Receipt &amp; Evidence Lab</a>
+      <a href="#merkle-lab">3 · Merkle Anchor Playground</a>
+      <a href="#attack-board">4 · Adversarial Proofs</a>
+      <a href="#architecture">5 · Architecture &amp; Honesty</a>
+    </nav>
+
+    <!-- SECTION 1: SERIAL EXPLORER -->
+    <section id="explorer" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker">Live Contract Read · <code>get_serial_status</code> &amp; <code>check_range</code></div>
+          <h2>1. Serial &amp; Interval Explorer</h2>
+        </div>
+        <p class="section-desc">Inspect any serial number or interval on Stellar Testnet. Notice how exact boundaries behave: retiring <code>[10020, 10080)</code> marks <code>10020</code> and <code>10079</code> retired forever, while <code>10080</code> stays circulating.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <label class="field-label" for="exp-project">Project Registry</label>
+          <select id="exp-project" class="input"></select>
+          <div id="exp-project-meta" class="project-meta"></div>
+
+          <label class="field-label" for="exp-serial">Serial Number to Inspect</label>
+          <div class="inline-row">
+            <input id="exp-serial" class="input" type="number" min="0" value="10079" />
+            <button id="btn-check-serial" class="btn btn-primary">Query Chain</button>
+          </div>
+          <div class="chip-row" id="exp-chips"></div>
+
+          <div class="divider"></div>
+          <label class="field-label">Check an Interval <code>[start, end)</code> via <code>check_range</code></label>
+          <div class="inline-row wrap">
+            <input id="range-start" class="input input-sm" type="number" value="10000" aria-label="Range start" />
+            <span class="muted">to</span>
+            <input id="range-end" class="input input-sm" type="number" value="10100" aria-label="Range end" />
+            <button id="btn-check-range" class="btn btn-secondary">Check Range</button>
+          </div>
+        </div>
+
+        <div class="card result-card">
+          <div class="result-status-row">
+            <h3 id="serial-result-title">Serial #10079</h3>
+            <span id="serial-badge" class="badge badge-muted">Click Query Chain</span>
+          </div>
+          <div id="serial-result-body" class="result-body">
+            <p class="muted">Pick a preset chip or enter any serial number. By default we query Stellar Testnet RPC live (no wallet or secret key needed).</p>
+          </div>
+          <div class="divider"></div>
+          <h4>Interval Breakdown <span id="range-source-label" class="tag">not queried yet</span></h4>
+          <div id="range-bar-container" class="range-bar-wrap">
+            <div class="legend">
+              <span><i class="sw sw-circ"></i>Circulating (held)</span>
+              <span><i class="sw sw-ret"></i>Retired forever</span>
+              <span><i class="sw sw-unissued"></i>Unissued capacity</span>
+            </div>
+            <div id="range-bar" class="range-bar"><div class="seg seg-unissued" style="width:100%"></div></div>
+          </div>
+          <div id="range-result-body" class="kv-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: RECEIPT & EVIDENCE LAB -->
+    <section id="receipt-lab" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker">Immutable Proof of Claim · <code>verify_receipt</code> + Browser SHA-256</div>
+          <h2>2. Retirement Receipt &amp; Evidence Hash Lab</h2>
+        </div>
+        <p class="section-desc">Each receipt stores the retired intervals, amount, beneficiary, project Merkle root snapshot at retirement, and a SHA-256 hash of the off-chain evidence document. Verify both on-chain integrity and document integrity below.</p>
+      </div>
+
+      <div class="receipt-list" id="receipt-list"></div>
+
+      <div class="grid-2 mt-20">
+        <div class="card">
+          <div class="result-status-row">
+            <h3 id="rc-detail-title">Select a receipt</h3>
+            <a id="rc-tx-link" href="#" target="_blank" rel="noopener" class="link-a hidden">View tx on Stellar Expert ↗</a>
+          </div>
+          <div id="rc-detail-body" class="kv-table"></div>
+          <div class="hero-cta mt-16">
+            <button id="btn-verify-receipt-live" class="btn btn-primary">Run <code>verify_receipt</code> Live on RPC</button>
+          </div>
+          <div id="rc-live-result" class="callout hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">Document Binding · Zero Trust Needed</div>
+          <h3>Does this file match the hash recorded on-chain?</h3>
+          <p class="muted small">We compute <code>SHA-256(file bytes)</code> right inside your browser using WebCrypto — nothing is uploaded to any server — and compare it to the receipt's <code>evidence_hash</code> on Stellar.</p>
+          <div class="kv-row mt-12"><span>On-chain <code>evidence_hash</code></span><code id="rc-evidence-hash" class="hash-val mono">—</code></div>
+          <div class="hero-cta mt-16">
+            <button id="btn-hash-bundled" class="btn btn-secondary">Hash Bundled Evidence File</button>
+            <label class="btn btn-ghost file-label">
+              Or Drop / Choose Any Local File…
+              <input id="input-hash-file" type="file" class="hidden" />
+            </label>
+          </div>
+          <div id="evidence-dropzone" class="dropzone">Drag &amp; drop an evidence <code>.json</code> file here to test hash mismatch (try editing 1 character!)</div>
+          <div id="evidence-hash-result" class="callout hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MERKLE PLAYGROUND -->
+    <section id="merkle-lab" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker">Pure Browser SHA-256 + On-Chain <code>verify_anchor</code></div>
+          <h2>3. Merkle Batch Anchor Playground</h2>
+        </div>
+        <p class="section-desc">Project #3 anchors 4 serial batches in a single 32-byte <code>anchor_root</code>. Compute the tree yourself in this browser, then try changing one serial number to watch tampering break the anchor.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="kv-row"><span>Project #3 On-Chain <code>anchor_root</code></span><code id="merkle-onchain-root" class="hash-val mono">…</code></div>
+          <div class="field-label mt-16">Anchored Leaf Batches <code>[start, end)</code></div>
+          <div id="merkle-leaf-list" class="leaf-list"></div>
+          <div class="hero-cta mt-12">
+            <button id="btn-merkle-tamper" class="btn btn-warn">Tamper: Start +10 (Simulate Altered Span)</button>
+            <button id="btn-merkle-reset" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Browser-Computed Merkle Root</h3>
+          <p class="muted small">Leaf = <code>SHA256(0x00 || pid:u32be || start:u64be || end:u64be)</code><br />Node = <code>SHA256(0x01 || min(a,b) || max(a,b))</code> (odd nodes self-paired)</p>
+          <div class="kv-row mt-12"><span>Computed Root</span><code id="merkle-computed-root" class="hash-val mono">…</code></div>
+          <div id="merkle-match-badge" class="callout hidden"></div>
+          <div class="divider"></div>
+          <div class="field-label">Verify Proof Against Contract <code>verify_anchor</code> (Live RPC)</div>
+          <p class="muted small">Selected interval: <code id="merkle-check-span" class="mono">[1000, 2000)</code></p>
+          <button id="btn-verify-anchor-chain" class="btn btn-primary">Call <code>verify_anchor</code> on Stellar Testnet</button>
+          <div id="merkle-chain-result" class="callout hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ADVERSARIAL EVIDENCE -->
+    <section id="attack-board" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker">Real Ledger Rejections · Not Mocks, Not Local-Only</div>
+          <h2>4. Adversarial Proof Board: Attacks Included &amp; Marked <code>FAILED</code></h2>
+        </div>
+        <p class="section-desc">On Stellar Soroban, a transaction that enters a ledger and traps or fails authorization is permanently recorded in that ledger with <code>status = FAILED</code> (state reverted, fee paid). Click any hash to inspect the raw envelope and ledger failure on Stellar Expert, or re-check its live RPC status from your browser.</p>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Attack Scenario</th><th>Defense Layer &amp; Error</th><th>On-Ledger Status</th><th>Ledger / Tx</th><th>Live Check</th></tr>
+            </thead>
+            <tbody id="attack-table-body"></tbody>
+          </table>
+        </div>
+        <div class="hero-cta mt-16">
+          <button id="btn-live-attack-sim" class="btn btn-warn">Run Live Read-Only Attack Simulation (<code>issue [50,60)</code> re-issue)</button>
+        </div>
+        <div id="attack-sim-result" class="callout hidden"></div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="result-status-row">
+          <h3>19 Verified Positive Transactions (<code>status = SUCCESS</code>)</h3>
+          <span class="badge badge-ok">All on Stellar Testnet</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table compact">
+            <thead><tr><th>#</th><th>Action (from chain events &amp; ledger)</th><th>Ledger</th><th>Status</th><th>Tx Hash</th></tr></thead>
+            <tbody id="success-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ARCHITECTURE & HONESTY -->
+    <section id="architecture" class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="card-kicker">Design, Security &amp; Transparency</div>
+          <h2>5. Architecture, Trust Model &amp; Honest Disclosures</h2>
+        </div>
+      </div>
+
+      <div class="card">
+        <svg class="arch-svg" viewBox="0 0 980 250" role="img" aria-label="Serialis architecture flow">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+          </defs>
+          <rect x="10" y="50" width="170" height="140" rx="14" fill="#0f1b30" stroke="#334155"/>
+          <text x="95" y="80" text-anchor="middle" fill="#34d399" font-weight="700" font-size="14">Methodology &amp; Batch</text>
+          <text x="95" y="106" text-anchor="middle" fill="#cbd5e1" font-size="12">Off-chain serial intervals</text>
+          <text x="95" y="126" text-anchor="middle" fill="#cbd5e1" font-size="12">SHA-256 leaf commitments</text>
+          <text x="95" y="156" text-anchor="middle" fill="#94a3b8" font-size="11">anchor_root (Merkle)</text>
+
+          <rect x="225" y="35" width="270" height="170" rx="14" fill="#13243d" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="360" y="65" text-anchor="middle" fill="#38bdf8" font-weight="700" font-size="15">Serialis Soroban Contract</text>
+          <text x="360" y="92" text-anchor="middle" fill="#e2e8f0" font-size="12">• Project store (issuer, cap, anchor_root)</text>
+          <text x="360" y="114" text-anchor="middle" fill="#e2e8f0" font-size="12">• AllocatedBucket (10k-serial bitmaps)</text>
+          <text x="360" y="136" text-anchor="middle" fill="#34d399" font-size="12">• RetiredBucket (NEVER cleared)</text>
+          <text x="360" y="158" text-anchor="middle" fill="#e2e8f0" font-size="12">• Holdings ranges + Balance</text>
+          <text x="360" y="184" text-anchor="middle" fill="#94a3b8" font-size="11">require_auth on issuer / holder / from</text>
+
+          <rect x="545" y="50" width="185" height="140" rx="14" fill="#0f1b30" stroke="#334155"/>
+          <text x="637" y="80" text-anchor="middle" fill="#38bdf8" font-weight="700" font-size="14">Holders (Wallets)</text>
+          <text x="637" y="108" text-anchor="middle" fill="#cbd5e1" font-size="12">Receive exact intervals</text>
+          <text x="637" y="130" text-anchor="middle" fill="#cbd5e1" font-size="12">Transfer sub-ranges</text>
+          <text x="637" y="152" text-anchor="middle" fill="#cbd5e1" font-size="12">Retire to claim impact</text>
+
+          <rect x="775" y="50" width="195" height="140" rx="14" fill="#0b2620" stroke="#10b981"/>
+          <text x="872" y="80" text-anchor="middle" fill="#34d399" font-weight="700" font-size="14">Permanent Receipt</text>
+          <text x="872" y="106" text-anchor="middle" fill="#e2e8f0" font-size="12">verify_receipt() public read</text>
+          <text x="872" y="128" text-anchor="middle" fill="#e2e8f0" font-size="12">Evidence SHA-256 binding</text>
+          <text x="872" y="150" text-anchor="middle" fill="#e2e8f0" font-size="12">Re-issue rejected (#3)</text>
+          <text x="872" y="174" text-anchor="middle" fill="#94a3b8" font-size="11">anchor_root snapshot frozen</text>
+
+          <line x1="180" y1="120" x2="222" y2="120" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="495" y1="120" x2="542" y2="120" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="730" y1="120" x2="772" y2="120" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+          <path d="M637 190 C 637 228, 360 228, 360 208" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+          <text x="498" y="243" text-anchor="middle" fill="#fb7185" font-size="11">Retire burns holder balance, NEVER clears allocation → permanent anti-double-counting</text>
+        </svg>
+      </div>
+
+      <div class="grid-2 mt-20">
+        <div class="card">
+          <h3>Security &amp; Anti-Double-Counting Model</h3>
+          <ul class="clean-list">
+            <li><strong>Immutable allocation graph:</strong> Retirement removes serials from a holder's liquid balance, but <em>never</em> removes them from <code>AllocatedBucket</code>. Re-issuance of any retired or allocated serial always hits <code>SerialsAlreadyAllocated (#3)</code>.</li>
+            <li><strong>No platform-wide admin backdoor:</strong> There is no owner/super-admin key that can seize or move a holder's serials. Each project has its own <code>issuer</code> (rotatable only by the current issuer via <code>rotate_issuer</code>).</li>
+            <li><strong>Merkle batch anchoring:</strong> Anchored registries require a valid Merkle proof for the exact interval <code>[start, end)</code>. Sub-intervals cannot reuse a parent batch's proof (<code>InvalidMerkleProof #11</code>).</li>
+            <li><strong>Historical receipt integrity:</strong> Each receipt stores the project's <code>anchor_root</code> and <code>ledger_seq</code> at the moment of retirement — later issuer rotation of anchors cannot rewrite historical receipt commitments.</li>
+            <li><strong>Bounded resource use:</strong> Storage is bucketed (10,000 serials per bucket, max 8 buckets per call), holdings fragmented ranges capped at 64, receipt ranges capped at 16, Merkle proof depth ≤ 16, and all write paths bump persistent TTL (30-day threshold → 60-day extension).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Honest Disclosures &amp; Known Limitations</h3>
+          <ul class="clean-list">
+            <li><strong>Testnet environment:</strong> Deployed on Stellar Testnet (protocol 30). Testnet state is periodically reset by Stellar Development Foundation, and XLM used is test-only (no monetary value). Retirements and beneficiaries here are realistic <em>demonstration</em> fixtures — not claims of real-world carbon certification or audited offsets.</li>
+            <li><strong>Off-chain evidence truth:</strong> The contract binds SHA-256 hashes and verifies Merkle inclusion and conservation invariants, but <em>cannot by itself prove</em> that an off-chain environmental project or PDF report is truthful. Real deployments pair issuer governance, methodology standards, and auditor review with this ledger.</li>
+            <li><strong>Anchor updates for new batches:</strong> Issuers of anchored registries can update <code>anchor_root</code> via <code>set_anchor_root</code> to add new certified batches. Prior receipts keep the <code>anchor_root</code> snapshot captured at retirement.</li>
+            <li><strong>AI-assisted development disclosure:</strong> Built with AI assistance using official Stellar skills (<code>stellar/stellar-dev-skill</code> — <code>stellar-smart-contracts</code> and <code>stellar-dapp</code>) and official Stellar SDK/CLI. Every chain claim in this UI is verifiable independently via <code>npm run verify:testnet</code> (zero secrets).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <h3>Reproduce Independently (Zero Private Keys)</h3>
+        <pre class="code-block">git clone https://github.com/jiumeng55/serialis.git
+cd serialis
+npm install
+npm run verify:testnet        # checks all 19 SUCCESS txs, 5 on-chain FAILED attacks, WASM hash, receipts, Merkle &amp; auth tree
+
+# If you want to run Rust unit tests (12 tests covering double-issue, forged proofs, auth, boundaries):
+cargo test</pre>
+        <p class="muted small mt-12">Full verification output is committed at <a href="https://github.com/jiumeng55/serialis/blob/main/deployments/verification-report.json" target="_blank" rel="noopener" class="link-a">deployments/verification-report.json ↗</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Serialis · Built for Stellar Hacks: Full Orbit · Stellar Testnet (Protocol 30)</span>
+      <span id="snapshot-meta" class="muted small"></span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

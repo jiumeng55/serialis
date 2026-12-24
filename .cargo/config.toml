@@ -1,0 +1,5 @@
+# Windows GNU hosts otherwise attempt to re-export all static-archive symbols from
+# the host cdylib, exceeding PE's 65,535 ordinal limit during `cargo test`.
+# Scoped strictly to x86_64-pc-windows-gnu so wasm32v1-none is unaffected.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=-Wl,--exclude-libs,ALL"]

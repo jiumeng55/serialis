@@ -1,0 +1,13 @@
+/target/
+**/target/
+test_snapshots/
+.env
+.env.local
+*.log
+.DS_Store
+node_modules/
+dist/
+.vite/
+web/.env.local
+secrets/
+*.secret

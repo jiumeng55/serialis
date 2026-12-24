@@ -1,0 +1,11 @@
+{
+  "evidence_title": "Retirement Dossier - Blue Harbor Municipality School Climate Week 2026",
+  "beneficiary": "Blue Harbor Municipal School District",
+  "purpose": "Offsetting 2026 school campus heating and electricity emissions (Scope 1 & 2)",
+  "project_code": "MANGR-SW-2026",
+  "serial_block_target": "[10020, 10080)",
+  "quantity": 60,
+  "evidence_date_utc": "2026-12-24",
+  "attestation": "Synthetic demonstration attestation for hackathon verification. SHA-256 of these exact UTF-8 bytes is committed in RetirementReceipt.evidence_hash on Stellar Testnet.",
+  "verification_note": "Select or drop this exact file into the Serialis Verify page Evidence Hash check to confirm on-chain hash equality."
+}

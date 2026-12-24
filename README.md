@@ -45,6 +45,8 @@ npm run verify:testnet
 
 `verify-testnet.mjs` talks directly to the official public Stellar Testnet RPC (`https://soroban-testnet.stellar.org`, CORS-enabled) and checks **8 verification groups**: deployed WASM binary SHA-256, all **19 on-ledger `SUCCESS` transactions**, project conservation invariants, all **4 retirement receipts + evidence file SHA-256 hashes**, 16 serial boundary statuses, Merkle inclusion & tamper rejection, all **5 real on-ledger `FAILED` attack transactions** (plus unchanged post-state), and Soroban `require_auth` trees (`needsNonInvokerSigningBy`).
 
+> **Behind a corporate / local HTTP proxy?** Node's `fetch` only uses a proxy when explicitly enabled. On Node 22+, prefix with `HTTP_PROXY=http://127.0.0.1:7890 HTTPS_PROXY=http://127.0.0.1:7890 NODE_USE_ENV_PROXY=1` (verified to produce `8/8` groups passing, exit code `0` against the default official RPC), or point at any alternative Soroban RPC endpoint with `node scripts/verify-testnet.mjs --rpc <rpc-url>`.
+
 ---
 
 ## Why Serial Numbers? The Double-Counting Problem

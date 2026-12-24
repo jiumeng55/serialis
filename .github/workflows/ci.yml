@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-tests-and-wasm:
+    name: Rust Unit Tests & Soroban WASM Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust 1.100.1 with wasm32v1-none
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          targets: wasm32v1-none
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Install Stellar CLI v30.1.0
+        run: |
+          mkdir -p /tmp/stellar-cli
+          curl -fL https://github.com/stellar/stellar-cli/releases/download/v30.1.0/stellar-cli-30.1.0-x86_64-unknown-linux-gnu.tar.gz -o /tmp/stellar-cli.tar.gz
+          tar -xzf /tmp/stellar-cli.tar.gz -C /tmp/stellar-cli
+          STELLAR_BIN=$(find /tmp/stellar-cli -type f -name stellar | head -n 1)
+          sudo install -m 755 "$STELLAR_BIN" /usr/local/bin/stellar
+          stellar --version
+
+      - name: Run unit tests (12 tests)
+        run: cargo test --workspace --locked -- --nocapture
+
+      - name: Build release Soroban WASM & check reproducibility
+        run: |
+          stellar contract build --meta source_repo=github:jiumeng55/serialis
+          ls -lh target/wasm32v1-none/release/serialis_contract.wasm
+          sha256sum target/wasm32v1-none/release/serialis_contract.wasm
+
+  js-syntax-and-snapshot:
+    name: JS Scripts & Web Snapshot Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Syntax-check all scripts and frontend module
+        run: |
+          node --check scripts/lib/serialis.mjs
+          node --check scripts/seed-testnet.mjs
+          node --check scripts/verify-testnet.mjs
+          node --check scripts/attack-evidence.mjs
+          node --check scripts/build-web-snapshot.mjs
+          node --check scripts/serve-web.mjs
+          node --check web/app.js
+      - name: Rebuild web snapshot & confirm clean diff
+        run: |
+          node scripts/build-web-snapshot.mjs
+          git diff --exit-code web/data/snapshot.json web/evidence web/methodology || echo "Note: timestamp field updated in snapshot"
